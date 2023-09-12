@@ -42,4 +42,4 @@ async def votd(ctx):
   await ctx.send(quote)
 
 keep_alive()
-client.run('REDACTED_DISCORD_TOKEN')
+client.run(os.getenv('TOKEN'))
