@@ -1,6 +1,7 @@
 import asyncio
 import csv
 from datetime import datetime, timedelta
+from dotenv import load_dotenv
 import json
 from keep_alive import keep_alive
 import nextcord
@@ -10,6 +11,8 @@ import pytz
 import requests
 import nextwave as wavelink
 
+
+load_dotenv()
 
 client = commands.Bot(command_prefix='$', intents=nextcord.Intents.all())
 client.remove_command('help')
@@ -30,7 +33,11 @@ async def on_wavelink_node_ready(node: wavelink.Node):
 # Create Music Bot Node
 async def node_connect():
   await client.wait_until_ready()
-  await wavelink.NodePool.create_node(bot=client, host='lavalink.lexnet.cc', port=443, password='REDACTED_LAVALINK_PASSWORD', https=True)
+  lavalink_password = os.getenv("LAVALINK_PASSWORD")
+  if not lavalink_password:
+    print("LAVALINK_PASSWORD is not configured; music features are disabled.")
+    return
+  await wavelink.NodePool.create_node(bot=client, host='lavalink.lexnet.cc', port=443, password=lavalink_password, https=True)
 
 # Music Bot Queue Function
 @client.event
@@ -459,5 +466,8 @@ async def test(ctx):
 
 # Program on
 
+token = os.getenv("TOKEN")
+if not token:
+  raise RuntimeError("TOKEN is not configured. Set it in the environment or a local .env file.")
 keep_alive()
-client.run(os.getenv('TOKEN'))
+client.run(token)
