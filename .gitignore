@@ -1,12 +1,30 @@
-# Local secrets and generated files
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
-!.env.sample
 *.pem
 *.key
+rules.txt
+config.local.*
+# Private community data and outputs
+data/
+birthdays.csv
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+audit-report*.json
+# Local runtime artifacts
+.venv/
+.venv*/
+.audit-venv/
+venv/
 __pycache__/
 *.py[cod]
-.venv/
-venv/
-birthdays.csv
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store

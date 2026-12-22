@@ -1,0 +1,4 @@
+nextcord
+flask
+python-dotenv
+youtube_dl
