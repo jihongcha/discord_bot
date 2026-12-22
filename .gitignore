@@ -1,0 +1,12 @@
+# Local secrets and generated files
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+birthdays.csv
